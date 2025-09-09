@@ -2,14 +2,13 @@ package com.vikoba.vikoba_backend.controller;
 
 
 import com.vikoba.vikoba_backend.entity.Profile;
-import com.vikoba.vikoba_backend.repository.ProfileRepository;
-import com.vikoba.vikoba_backend.service.impl.ProfileService;
+import com.vikoba.vikoba_backend.service.ProfileService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -33,5 +32,11 @@ public class ProfileController {
     public  ResponseEntity<List<Profile>> getAllProfile(){
        List<Profile> myProfile = profileService.getAll();
         return ResponseEntity.status(HttpStatus.OK).body(myProfile);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Optional<Profile>> findById(@PathVariable UUID id){
+       Optional<Profile> profileId = profileService.getProfileById(id);
+        return  ResponseEntity.status(HttpStatus.OK).body(profileId);
     }
 }

@@ -1,11 +1,14 @@
-package com.vikoba.vikoba_backend.service.impl;
+package com.vikoba.vikoba_backend.service;
 
 import com.vikoba.vikoba_backend.entity.Image;
 import com.vikoba.vikoba_backend.entity.Profile;
 import com.vikoba.vikoba_backend.repository.ImageRepository;
 import com.vikoba.vikoba_backend.repository.ProfileRepository;
+
+import com.vikoba.vikoba_backend.service.impl.IProfile;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -45,5 +48,12 @@ public class ProfileService implements IProfile {
     @Override
     public List<Profile> getAll() {
         return profileRepository.findAll();
+    }
+
+
+    @Transactional(readOnly = true)
+    @Override
+    public Optional<Profile> getProfileById(UUID id) {
+        return profileRepository.findProfileById(id);
     }
 }
