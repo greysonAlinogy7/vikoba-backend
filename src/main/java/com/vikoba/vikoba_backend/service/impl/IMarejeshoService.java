@@ -11,6 +11,6 @@ public interface IMarejeshoService {
     public List<Marejesho> findAll();
     public Marejesho rejesha(Marejesho marejesho);
     public Marejesho update(UUID id, Marejesho marejesho);
-    public Marejesho findMarejeshoByuser(UUID id);
+    public Marejesho findMarejeshoById(UUID id);
     public void delete(UUID id);
 }

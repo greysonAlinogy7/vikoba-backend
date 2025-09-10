@@ -57,7 +57,7 @@ public class UserService implements IUserService {
         existingUser.setPhone_number(user.getPhone_number());
         existingUser.setNidaNumber(user.getNidaNumber());
         existingUser.setRegistration_number(user.getRegistration_number());
-        System.out.println(existingUser);
+        existingUser.setPassword(user.getPassword());
         return userRepository.save(existingUser);
     }
 }

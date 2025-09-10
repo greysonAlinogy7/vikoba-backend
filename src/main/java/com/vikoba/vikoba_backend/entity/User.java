@@ -38,6 +38,9 @@ public class User {
     private String registration_number;
 
 
+    @JsonProperty("password")
+    @Column(name = "password")
+    private String password;
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "profile_id", referencedColumnName = "id")

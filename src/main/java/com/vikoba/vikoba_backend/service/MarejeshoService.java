@@ -34,8 +34,8 @@ public class MarejeshoService implements IMarejeshoService {
     }
 
     @Override
-    public Marejesho findMarejeshoByuser(UUID id) {
-        return marejeshoRepository.findMarejeshoByuser(id);
+    public Marejesho findMarejeshoById(UUID id) {
+        return marejeshoRepository.findMarejeshoByid(id);
     }
 
     @Override

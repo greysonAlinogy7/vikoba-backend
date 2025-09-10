@@ -23,6 +23,7 @@ public class Marejesho {
     private UUID id;
     @Column(nullable = false)
     private BigDecimal amount;
+
     private BigDecimal afya;
     @Column(nullable = false)
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
