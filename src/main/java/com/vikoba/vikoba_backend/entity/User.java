@@ -42,6 +42,10 @@ public class User {
     @Column(name = "password")
     private String password;
 
+    @JsonProperty("role")
+    @Column(name = "role")
+    private String roles;
+
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "profile_id", referencedColumnName = "id")
     private Profile profile;
