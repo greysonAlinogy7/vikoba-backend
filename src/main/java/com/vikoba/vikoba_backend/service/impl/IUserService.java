@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface IUserService extends UserDetailsService {
+public interface IUserService {
     public List<User> getAllUsers();
     public Optional<User> findUserById(UUID id);
     public User saveUser(User user);

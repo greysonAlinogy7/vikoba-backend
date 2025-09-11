@@ -89,30 +89,5 @@ public class UserService implements IUserService {
         return userRepository.save(existingUser);
     }
 
-    @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Optional<User> userOpt = userRepository.findByEmail(username);
-        if (userOpt.isEmpty()) {
-            throw new UsernameNotFoundException("User not found with email: " + username);
-        }
 
-        User userInfo = userOpt.get();
-
-        // Convert comma-separated roles into authorities
-        Collection<GrantedAuthority> authorities = Arrays.stream(userInfo.getRoles().split(","))
-                .map(String::trim)
-                .filter(role -> !role.isEmpty())
-                .map(SimpleGrantedAuthority::new)  // ✅ No "ROLE_" prefix
-                .collect(Collectors.toList());
-
-        return new org.springframework.security.core.userdetails.User(
-                userInfo.getEmail(),
-                userInfo.getPassword(),
-                true,  // enabled
-                true,  // accountNonExpired
-                true,  // credentialsNonExpired
-                true,  // accountNonLocked
-                authorities
-        );
-    }
 }
