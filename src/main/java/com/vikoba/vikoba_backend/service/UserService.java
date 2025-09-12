@@ -47,17 +47,18 @@ public class UserService implements IUserService {
         if (user.getId() != null && userRepository.existsById(user.getId())) {
             throw new RuntimeException("User with ID " + user.getId() + " already exists");
         }
-        if (user.getPassword() != null) {
+
             user.setPassword(passwordEncoder.encode(user.getPassword()));
-        }
-        logger.info("Saving new user: {}", user.getEmail());
+
+
+
         return userRepository.save(user);
     }
 
     @Override
     @Transactional(readOnly = true)
     public User findUserByNidaNumber(String nidaNumber) {
-        return userRepository.findUserByNidaNumber(nidaNumber);
+        return userRepository.findUserByNida(nidaNumber);
     }
 
     @Override
@@ -73,20 +74,19 @@ public class UserService implements IUserService {
     @Override
     @Transactional
     public User updateUser(String nidaNumber, User user) {
-        User existingUser = userRepository.findUserByNidaNumber(nidaNumber);
-        if (existingUser == null) {
-            throw new RuntimeException("User with NIDA number " + nidaNumber + " not found");
+        User existingUser = userRepository.findUserByNida(nidaNumber);
+        if (existingUser != null) {
+            existingUser.setId(user.getId());
+            existingUser.setEmail(user.getEmail());
+            existingUser.setUsername(user.getUsername());
+            existingUser.setPhone(user.getPhone());
+            existingUser.setNida(user.getNida());
+            existingUser.setRegistration(user.getRegistration());
+            existingUser.setPassword(user.getPassword());
+
         }
-        if (user.getEmail() != null) existingUser.setEmail(user.getEmail());
-        if (user.getUsername() != null) existingUser.setUsername(user.getUsername());
-        if (user.getPhone_number() != null) existingUser.setPhone_number(user.getPhone_number());
-        if (user.getNidaNumber() != null) existingUser.setNidaNumber(user.getNidaNumber());
-        if (user.getRegistration_number() != null) existingUser.setRegistration_number(user.getRegistration_number());
-        if (user.getPassword() != null) {
-            existingUser.setPassword(passwordEncoder.encode(user.getPassword()));
-        }
-        logger.info("Updating user with NIDA: {}", nidaNumber);
-        return userRepository.save(existingUser);
+        return existingUser;
+
     }
 
 
