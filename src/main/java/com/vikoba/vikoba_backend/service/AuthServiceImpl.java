@@ -40,7 +40,7 @@ public class AuthServiceImpl implements AuthServices {
     public ResponseEntity<LoginResponse> logIn(AuthRequest auth) {
         long startTime = System.currentTimeMillis();
         try {
-            User user = userRepository.findByUsername(auth.getUsername());
+            User user = userRepository.findByEmail(auth.getEmail());
             if (user == null) {
                 return new ResponseEntity<>(
                         new LoginResponse("User not found", Boolean.FALSE),
@@ -50,18 +50,18 @@ public class AuthServiceImpl implements AuthServices {
 
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
-                            auth.getUsername(), auth.getPassword()
+                            auth.getEmail(), auth.getPassword()
                     )
             );
 
             final UserDetails userDetails =
-                    userDetailsService.loadUserByUsername(auth.getUsername());
+                    userDetailsService.loadUserByUsername(auth.getEmail());
             final String token = jwtUtil.generateToken(userDetails);
 
 
 
 
-            log.info("Login successful for user: {} ({} ms)", auth.getUsername(),
+            log.info("Login successful for user: {} ({} ms)", auth.getEmail(),
                     (System.currentTimeMillis() - startTime));
 
 
@@ -72,7 +72,7 @@ public class AuthServiceImpl implements AuthServices {
 
 
         } catch (Exception e) {
-            log.error("Login failed for user {}: {}", auth.getUsername(), e.getMessage());
+            log.error("Login failed for user {}: {}", auth.getEmail(), e.getMessage());
             return new ResponseEntity<>(
                     new LoginResponse(e.getMessage(), Boolean.FALSE),
                     HttpStatus.BAD_REQUEST

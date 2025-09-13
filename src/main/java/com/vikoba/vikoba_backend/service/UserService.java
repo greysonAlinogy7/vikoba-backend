@@ -44,14 +44,9 @@ public class UserService implements IUserService {
     @Override
     @Transactional
     public User saveUser(User user) {
-        if (user.getId() != null && userRepository.existsById(user.getId())) {
-            throw new RuntimeException("User with ID " + user.getId() + " already exists");
-        }
-
-            user.setPassword(passwordEncoder.encode(user.getPassword()));
 
 
-
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
 
